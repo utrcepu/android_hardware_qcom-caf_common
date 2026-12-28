@@ -7,12 +7,18 @@ UM_3_18_FAMILY := msm8996 msm8937 msm8953
 UM_4_4_FAMILY := msm8998 sdm660
 UM_4_9_FAMILY := sdm845 sdm710
 UM_4_14_FAMILY := msmnile $(MSMSTEPPE) $(TRINKET) atoll
-UM_4_19_FAMILY := kona lito bengal
+UM_4_19_FAMILY := kona lito
 UM_5_4_FAMILY := lahaina holi
 UM_5_10_FAMILY := taro parrot
 UM_5_15_FAMILY := kalama crow
 UM_6_1_FAMILY := pineapple volcano
 UM_6_6_FAMILY := sun
+
+ifeq (,$(TARGET_ENFORCES_QSSI))
+UM_4_19_FAMILY += bengal
+else
+UM_5_15_LEGACY_FAMILY := bengal
+endif
 
 ifeq ($(TARGET_KERNEL_VERSION),4.19)
 # UM 4.9 upgraded to UM 4.19
